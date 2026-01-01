@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Jammu Province Bachao Manch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-light: #1e293b;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #b59226;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px -5px rgba(0, 0, 0, 0.2);
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-gold);
+            min-height: 70px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .brand i { color: var(--accent-gold); font-size: 1.8rem; }
+        .brand-text { display: flex; flex-direction: column; justify-content: center; }
+        .brand-text h1 { color: var(--white); font-size: 1.1rem; margin: 0; line-height: 1.2; font-weight: 700; }
+        .brand-text span { font-family: 'Montserrat', sans-serif; font-size: 0.65rem; color: var(--accent-gold); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
+        .nav-links { display: flex; align-items: center; gap: 1.8rem; flex-grow: 1; justify-content: center; margin: 0 2rem; }
+        .nav-links a { color: var(--white); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; position: relative; padding: 8px 0; white-space: nowrap; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent-gold); transition: var(--transition-smooth); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .btn-gold { background: var(--accent-gold); color: var(--primary-dark); padding: 12px 24px !important; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; border-radius: 2px; }
+        .btn-gold:hover { background: var(--white); color: var(--primary-dark); }
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--white);
+            font-size: 1rem;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            flex-shrink: 0;
+        }
+        .menu-toggle:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent-gold);
+        }
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.98);
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 1rem 5%;
+            flex-direction: column;
+            gap: 0.8rem;
+            z-index: 999;
+        }
+        .mobile-menu a {
+            color: var(--white);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .mobile-menu.open { display: flex; }
+        .hero {
+            height: 55vh;
+            background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(15,23,42,0.75)),
+                        url('https://images.unsplash.com/photo-1577083288073-40892c0860a4?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--white);
+        }
+        .hero h1 { font-size: 3rem; color: var(--white); text-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+        .section { padding: 4.5rem 10%; }
+        .section-header { text-align: center; margin-bottom: 3rem; }
+        .section-tag { color: var(--accent-gold); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; display: block; margin-bottom: 10px; }
+        .section-title { font-size: 2.2rem; }
+        .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+        .preamble-box {
+            background: var(--white);
+            border-left: 5px solid var(--accent-gold);
+            padding: 2rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        .about-text p { margin-bottom: 1.2rem; color: var(--text-light); }
+        .about-image img { width: 100%; border-radius: 6px; box-shadow: var(--shadow-card); }
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .pillar-card {
+            background: var(--white);
+            padding: 1.4rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-card);
+            border-top: 3px solid var(--accent-gold);
+            transition: var(--transition-smooth);
+        }
+        .pillar-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        footer { background: #020617; color: #94a3b8; padding: 4rem 10% 2rem; border-top: 4px solid var(--accent-gold); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem; margin-bottom: 3rem; }
+        .footer-col h5 { color: var(--white); font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 1rem; }
+        .footer-contact p { display: flex; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
+        .footer-contact i { color: var(--accent-gold); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; font-size: 0.82rem; }
+        @media (max-width: 900px) { 
+            .about-grid { grid-template-columns: 1fr; } 
+            .hero h1 { font-size: 2.4rem; } 
+            .nav-links { display: none; } 
+            .menu-toggle { display: inline-flex; }
+            .navbar { padding: 1rem 4%; }
+            .brand-text h1 { font-size: 1rem; }
+            .brand-text span { font-size: 0.6rem; }
+            .brand i { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar { padding: 0.8rem 3%; }
+            .brand { gap: 10px; }
+            .brand-text h1 { font-size: 0.9rem; }
+            .brand-text span { font-size: 0.55rem; letter-spacing: 1px; }
+            .brand i { font-size: 1.4rem; }
+            .menu-toggle { width: 36px; height: 36px; font-size: 0.9rem; }
+        }
+
+        @media (max-width: 600px) {
+            .hero { height: 50vh; padding: 0 16px; }
+            .hero h1 { font-size: 2rem; }
+            .section { padding: 3.2rem 7%; }
+            .section-title { font-size: 2rem; }
+            .preamble-box { padding: 1.4rem; font-size: 1rem; }
+            .pillar-card { padding: 1.1rem; }
+            .pillars { gap: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="index.html">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <div class="brand-text">
+                <h1>JBM</h1>
+                <span>Jammu Province Bachao Manch</span>
+            </div>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a class="active" href="about.html">About</a>
+            <a href="departments.html">Departments</a>
+            <a href="media-gallery.html">Media Gallery</a>
+            <a href="video-gallery.html">Video Gallery</a>
+            <a href="constitution.html">Constitution</a>
+            <a href="membership.html" class="btn-gold">Join Us</a>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html">Home</a>
+            <a class="active" href="about.html">About</a>
+            <a href="departments.html">Departments</a>
+            <a href="media-gallery.html">Media Gallery</a>
+            <a href="video-gallery.html">Video Gallery</a>
+            <a href="constitution.html">Constitution</a>
+            <a href="membership.html">Join Us</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <span class="section-tag" style="color: var(--accent-gold);">Who We Are</span>
+            <h1>Unified Voice for Jammu</h1>
+            <p style="margin-top: 1rem; max-width: 720px; margin-inline: auto; color: rgba(255,255,255,0.9);">
+                Jammu Province Bachao Manch is a social, voluntary movement committed to protecting dignity, honour, and aspirations of Jammu while fostering inclusive growth.
+            </p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-tag">Foundation</span>
+            <h2 class="section-title">Our Preamble</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <div class="preamble-box">
+                    "We the residents of Jammu Province hereby resolve to form a social voluntary organisation with the name 'Jammu Province Bachao Manch' (JBM) to protect, project the pride, dignity, honour, improve quality of life, aspirations, socio-economic and political interests and to build a broad unity across all sections."
+                </div>
+                <p><strong>Mission:</strong> Fight drug menace, unemployment, and corruption. Advocate statehood status and protection of land and jobs through constitutional provisions.</p>
+                <p><strong>Approach:</strong> Collective wisdom, public consultations, seminars, and inclusive participation from Panchayats to provincial leadership.</p>
+            </div>
+            <div class="about-image reveal delay-100">
+                <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?q=80&w=1000&auto=format&fit=crop" alt="Jammu spirit">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--white);">
+        <div class="section-header reveal">
+            <span class="section-tag">Guiding Pillars</span>
+            <h2 class="section-title">What Drives Us</h2>
+        </div>
+        <div class="pillars">
+            <div class="pillar-card reveal"><h3>Unity</h3><p>Bridge communities and voices across Jammu Province.</p></div>
+            <div class="pillar-card reveal delay-100"><h3>Dignity</h3><p>Protect honour, culture, and constitutional safeguards.</p></div>
+            <div class="pillar-card reveal delay-200"><h3>Opportunity</h3><p>Create pathways against unemployment and social evils.</p></div>
+            <div class="pillar-card reveal"><h3>Transparency</h3><p>Champion anti-corruption, accountability, and rights.</p></div>
+            <div class="pillar-card reveal delay-100"><h3>Service</h3><p>Empower volunteers to serve Panchayat to provincial levels.</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>About JBM</h5>
+                <p>Dedicated to fighting social evils and uplifting Jammu through collective wisdom.</p>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Headquarters</h5>
+                <p><i class="fa-solid fa-location-dot"></i> 116, Sarwal Chowk, Jammu</p>
+                <p><i class="fa-solid fa-phone"></i> +91 123 456 7890</p>
+                <p><i class="fa-solid fa-envelope"></i> info@jbm-jammu.org</p>
+            </div>
+            <div class="footer-col">
+                <h5>Quick Links</h5>
+                <ul style="list-style: none;">
+                    <li><a href="constitution.html">Constitution</a></li>
+                    <li><a href="departments.html">Our Wings</a></li>
+                    <li><a href="structure.html">Structure</a></li>
+                    <li><a href="index.html#contact">Membership Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Jammu Province Bachao Manch. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile nav toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+    </script>
+</body>
+</html>
+

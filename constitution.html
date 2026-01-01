@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constitution | Jammu Province Bachao Manch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-light: #1e293b;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #b59226;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --off-white: #f8fafc;
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px -5px rgba(0, 0, 0, 0.2);
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--off-white); color: var(--text-main); line-height: 1.7; }
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; color: var(--primary-dark); letter-spacing: 1px; text-transform: uppercase; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-smooth); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; background: rgba(15, 23, 42, 0.98); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--accent-gold); min-height: 70px; }
+        .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .brand i { color: var(--accent-gold); font-size: 1.8rem; }
+        .brand-text { display: flex; flex-direction: column; justify-content: center; }
+        .brand-text h1 { color: var(--white); font-size: 1.1rem; margin: 0; line-height: 1.2; font-weight: 700; }
+        .brand-text span { font-family: 'Montserrat', sans-serif; font-size: 0.65rem; color: var(--accent-gold); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
+        .nav-links { display: flex; align-items: center; gap: 1.8rem; flex-grow: 1; justify-content: center; margin: 0 2rem; }
+        .nav-links a { color: var(--white); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; position: relative; padding: 8px 0; white-space: nowrap; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent-gold); transition: var(--transition-smooth); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .btn-gold { background: var(--accent-gold); color: var(--primary-dark); padding: 12px 24px !important; font-weight: 700; text-transform: uppercase; font-size: 0.8rem; border-radius: 2px; }
+        .btn-gold:hover { background: var(--white); color: var(--primary-dark); }
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--white);
+            font-size: 1.1rem;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.98);
+            border-bottom: 2px solid var(--accent-gold);
+            padding: 1rem 5%;
+            flex-direction: column;
+            gap: 0.8rem;
+            z-index: 999;
+        }
+        .mobile-menu a {
+            color: var(--white);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .mobile-menu a:last-child { border-bottom: none; }
+        .mobile-menu.open { display: flex; }
+        .hero {
+            height: 55vh;
+            background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(15,23,42,0.75)),
+                        url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: var(--white); padding: 0 20px;
+        }
+        .hero h1 { font-size: 3rem; color: var(--white); text-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+        .section { padding: 4.5rem 8%; }
+        .section-header { text-align: center; margin-bottom: 2.5rem; }
+        .section-tag { color: var(--accent-gold); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; display: block; margin-bottom: 10px; }
+        .section-title { font-size: 2.2rem; }
+        .accordion { max-width: 960px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: var(--white); box-shadow: var(--shadow-card); }
+        .accordion-item { border-bottom: 1px solid #e2e8f0; }
+        .accordion-item:last-child { border-bottom: none; }
+        .accordion-header {
+            width: 100%; padding: 20px; background: var(--white);
+            border: none; text-align: left; font-family: 'Cinzel', serif;
+            font-size: 1.05rem; font-weight: 600; color: var(--primary-dark);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition-smooth);
+        }
+        .accordion-header:hover { background: #f8fafc; color: var(--accent-gold); }
+        .accordion-header.active { background: #f1f5f9; color: var(--accent-gold); }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; background: #f8fafc; }
+        .accordion-body { padding: 20px; color: var(--text-light); border-top: 1px solid #e2e8f0; }
+        .accordion-body ul { list-style: disc; margin-left: 20px; margin-top: 10px; }
+        .accordion-body li { margin-bottom: 8px; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        footer { background: #020617; color: #94a3b8; padding: 4rem 10% 2rem; border-top: 4px solid var(--accent-gold); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem; margin-bottom: 3rem; }
+        .footer-col h5 { color: var(--white); font-family: 'Cinzel', serif; font-size: 1.1rem; margin-bottom: 1rem; }
+        .footer-contact p { display: flex; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
+        .footer-contact i { color: var(--accent-gold); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; font-size: 0.82rem; }
+        @media (max-width: 900px) { .nav-links { display: none; } .hero h1 { font-size: 2.4rem; } }
+
+        @media (max-width: 600px) {
+            .hero { height: 50vh; padding: 0 16px; }
+            .hero h1 { font-size: 2rem; }
+            .section { padding: 3.2rem 7%; }
+            .section-title { font-size: 2rem; }
+            .accordion { margin: 0 0.2rem; }
+            .accordion-header { padding: 16px; font-size: 1rem; }
+            .accordion-body { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="index.html">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <div class="brand-text">
+                <h1>JBM</h1>
+                <span>Jammu Province Bachao Manch</span>
+            </div>
+        </a>
+        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="departments.html">Departments</a>
+            <a href="media-gallery.html">Media Gallery</a>
+            <a href="video-gallery.html">Video Gallery</a>
+            <a class="active" href="constitution.html">Constitution</a>
+            <a href="membership.html" class="btn-gold">Join Us</a>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="departments.html">Departments</a>
+            <a href="media-gallery.html">Media Gallery</a>
+            <a href="video-gallery.html">Video Gallery</a>
+            <a class="active" href="constitution.html">Constitution</a>
+            <a href="membership.html">Join Us</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <span class="section-tag" style="color: var(--accent-gold);">Legal Framework</span>
+            <h1>The Constitution</h1>
+            <p style="margin-top: 1rem; max-width: 780px; margin-inline: auto; color: rgba(255,255,255,0.9);">
+                Our charter outlines aims, membership, structure, funds, and legal proceedings that uphold transparency and unity.
+            </p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="section-header reveal">
+            <span class="section-tag">Charter</span>
+            <h2 class="section-title">Core Articles</h2>
+        </div>
+        <div class="accordion reveal">
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Aims & Objectives
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <ul>
+                            <li>Forge unity across all sections of Jammu Province.</li>
+                            <li>Fight drug menace, unemployment, and corruption.</li>
+                            <li>Restore statehood status and protect land/jobs.</li>
+                            <li>Strengthen Panchayati Raj, cottage industries, and local enterprise.</li>
+                            <li>Promote local languages, dialects, culture, and heritage.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Membership
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p><strong>Categories:</strong> Patrons, Life Members, Institutional Members, Individual Members, Youth Members, Active Members.</p>
+                        <p><strong>Active Member:</strong> Pays prescribed fee and abides by the constitution.</p>
+                        <p><strong>Delegate:</strong> An Active Member enrolling 25 members with voting rights at block/district levels.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Office Bearers & Tenure
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p><strong>Provincial Executive (21):</strong> Chairman, Vice-Chair (3), Secretary General, Chief Spokesperson, Chief Coordinator, Chief Advisor, General Secretaries (3), Joint Secretaries (3), Coordinators (3), Advisors (3), Organising Secretaries (3), Spokespersons (3), Treasurer, Secretary.</p>
+                        <p><strong>Selection:</strong> Consensus preferred; elections by Apex Body if needed.</p>
+                        <p><strong>Tenure:</strong> 3-year terms for Apex, Provincial, District, and Block bodies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    Funds & Legal
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p><strong>Funds:</strong> Membership fees and public donations.</p>
+                        <p><strong>Accounts:</strong> Operated jointly by Chairman/President and Treasurer; audited annually.</p>
+                        <p><strong>Legal:</strong> Forum may sue or be sued in the name of the Chairman (Apex Body) under Societies Registration Act 1860.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>About JBM</h5>
+                <p>Dedicated to fighting social evils and uplifting Jammu through collective wisdom.</p>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Headquarters</h5>
+                <p><i class="fa-solid fa-location-dot"></i> 116, Sarwal Chowk, Jammu</p>
+                <p><i class="fa-solid fa-phone"></i> +91 123 456 7890</p>
+                <p><i class="fa-solid fa-envelope"></i> info@jbm-jammu.org</p>
+            </div>
+            <div class="footer-col">
+                <h5>Quick Links</h5>
+                <ul style="list-style: none;">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="departments.html">Our Wings</a></li>
+                    <li><a href="structure.html">Structure</a></li>
+                    <li><a href="index.html#contact">Membership Form</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Jammu Province Bachao Manch. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const accHeaders = document.querySelectorAll(".accordion-header");
+        accHeaders.forEach(header => {
+            header.addEventListener("click", () => {
+                const content = header.nextElementSibling;
+                const isActive = header.classList.contains("active");
+
+                document.querySelectorAll(".accordion-header").forEach(h => {
+                    h.classList.remove("active");
+                    h.nextElementSibling.style.maxHeight = null;
+                });
+
+                if (!isActive) {
+                    header.classList.add("active");
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+
+        // Mobile nav toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+    </script>
+</body>
+</html>
+
