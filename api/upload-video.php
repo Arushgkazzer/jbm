@@ -4,6 +4,10 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
+// Enable error reporting for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+
 // Create necessary directories if they don't exist
 $uploadDir = '../uploads/videos/';
 $dataDir = '../data/';
@@ -14,6 +18,12 @@ if (!file_exists($uploadDir)) {
 
 if (!file_exists($dataDir)) {
     mkdir($dataDir, 0755, true);
+}
+
+// Initialize JSON file if it doesn't exist
+$dataFile = $dataDir . 'video_gallery.json';
+if (!file_exists($dataFile)) {
+    file_put_contents($dataFile, '[]');
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -76,18 +86,24 @@ try {
     }
 
     // Load existing data
-    $dataFile = $dataDir . 'video_gallery.json';
     $existingData = [];
     if (file_exists($dataFile)) {
-        $existingData = json_decode(file_get_contents($dataFile), true) ?: [];
+        $content = file_get_contents($dataFile);
+        if ($content !== false && $content !== '') {
+            $existingData = json_decode($content, true);
+            if ($existingData === null) {
+                $existingData = [];
+            }
+        }
     }
 
     // Add new data
     $existingData[] = $videoData;
 
     // Save updated data
-    if (!file_put_contents($dataFile, json_encode($existingData, JSON_PRETTY_PRINT))) {
-        throw new Exception('Failed to save data');
+    $result = file_put_contents($dataFile, json_encode($existingData, JSON_PRETTY_PRINT));
+    if ($result === false) {
+        throw new Exception('Failed to save data - check file permissions');
     }
 
     // Return success response

@@ -4,6 +4,10 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
+// Enable error reporting for debugging
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['error' => 'Method not allowed']);
@@ -13,7 +17,20 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 try {
     // Check if file was uploaded
     if (!isset($_FILES['qrImage']) || $_FILES['qrImage']['error'] !== UPLOAD_ERR_OK) {
-        throw new Exception('No file uploaded or upload error');
+        $errorMsg = 'No file uploaded';
+        if (isset($_FILES['qrImage'])) {
+            $errorCodes = [
+                UPLOAD_ERR_INI_SIZE => 'File exceeds upload_max_filesize',
+                UPLOAD_ERR_FORM_SIZE => 'File exceeds MAX_FILE_SIZE',
+                UPLOAD_ERR_PARTIAL => 'File was only partially uploaded',
+                UPLOAD_ERR_NO_FILE => 'No file was uploaded',
+                UPLOAD_ERR_NO_TMP_DIR => 'Missing temporary folder',
+                UPLOAD_ERR_CANT_WRITE => 'Failed to write file to disk',
+                UPLOAD_ERR_EXTENSION => 'Upload stopped by extension'
+            ];
+            $errorMsg = $errorCodes[$_FILES['qrImage']['error']] ?? 'Unknown upload error';
+        }
+        throw new Exception($errorMsg);
     }
 
     $file = $_FILES['qrImage'];
@@ -65,7 +82,10 @@ try {
         'description' => $_POST['description'] ?? 'Scan to make payment'
     ];
 
-    file_put_contents($dataDir . '/qr_code.json', json_encode($qrData, JSON_PRETTY_PRINT));
+    $result = file_put_contents($dataDir . '/qr_code.json', json_encode($qrData, JSON_PRETTY_PRINT));
+    if ($result === false) {
+        throw new Exception('Failed to save QR data - check file permissions');
+    }
 
     echo json_encode([
         'success' => true,
