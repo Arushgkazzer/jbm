@@ -744,13 +744,19 @@
             
             /* About section mobile */
             .about-grid {
-                grid-template-columns: 1fr 0.6fr;
-                gap: 1.5rem;
-                align-items: start;
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .about-image {
+                order: 1; /* Image after text on mobile */
+                text-align: center;
             }
             
             .about-image img {
-                height: 250px !important;
+                height: 200px !important;
+                max-width: 300px;
+                width: 100%;
             }
             
             /* Hierarchy section mobile */
@@ -850,15 +856,21 @@
                 font-size: 0.75rem;
             }
             
-            /* About section mobile - keep two columns but adjust */
+            /* About section mobile - keep single column for better readability */
             .about-grid {
-                grid-template-columns: 1fr 0.5fr;
-                gap: 1rem;
-                align-items: start;
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .about-image {
+                order: 1; /* Image after text */
+                text-align: center;
             }
             
             .about-image img {
                 height: 180px !important;
+                max-width: 280px;
+                width: 100%;
             }
             
             /* Preamble box mobile */
@@ -954,18 +966,21 @@
                 font-size: 0.8rem;
             }
             
-            /* About section for very small screens - stack vertically */
+            /* About section for very small screens - single column with full width */
             .about-grid {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
             }
             
             .about-image {
-                order: -1;
+                order: 1; /* Image after text */
+                text-align: center;
             }
             
             .about-image img {
                 height: 150px !important;
+                max-width: 250px;
+                width: 100%;
             }
             
             .preamble-box {
