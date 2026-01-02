@@ -835,10 +835,13 @@
 
                 <aside class="qr-card">
                     <div class="qr-title"><i class="fa-solid fa-qrcode"></i> Payment QR</div>
-                    <div class="qr-subtitle">Place your official payment QR on the right.</div>
-                    <div class="qr-placeholder">Add QR here</div>
+                    <div class="qr-subtitle">Scan the QR code below to make payment.</div>
+                    <div class="qr-container" id="qrContainer">
+                        <div class="qr-placeholder" id="qrPlaceholder">Loading QR Code...</div>
+                        <img id="qrImage" src="" alt="Payment QR Code" style="display: none; width: 100%; max-width: 300px; border-radius: 8px;">
+                    </div>
                     <div class="qr-note">
-                        Upload the payment proof screenshot after scanning the QR. You can replace this box with your finalized QR image anytime.
+                        Upload the payment proof screenshot after scanning the QR code above.
                     </div>
                 </aside>
             </div>
@@ -1110,6 +1113,36 @@
                 menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             });
         }
+
+        // Load QR Code
+        function loadPaymentQR() {
+            fetch('api/get-qr.php')
+                .then(response => response.json())
+                .then(data => {
+                    const qrContainer = document.getElementById('qrContainer');
+                    const qrPlaceholder = document.getElementById('qrPlaceholder');
+                    const qrImage = document.getElementById('qrImage');
+                    
+                    if (data.success && data.data) {
+                        qrPlaceholder.style.display = 'none';
+                        qrImage.src = data.data.path;
+                        qrImage.style.display = 'block';
+                        qrImage.alt = data.data.title || 'Payment QR Code';
+                    } else {
+                        qrPlaceholder.textContent = 'QR Code not available';
+                        qrPlaceholder.style.color = '#999';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading QR:', error);
+                    const qrPlaceholder = document.getElementById('qrPlaceholder');
+                    qrPlaceholder.textContent = 'QR Code not available';
+                    qrPlaceholder.style.color = '#999';
+                });
+        }
+
+        // Load QR code on page load
+        document.addEventListener('DOMContentLoaded', loadPaymentQR);
     </script>
 </body>
 </html>

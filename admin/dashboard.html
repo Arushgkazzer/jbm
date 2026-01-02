@@ -205,6 +205,10 @@
             border-top-color: #10b981;
         }
 
+        .dashboard-card.qr {
+            border-top-color: #8b5cf6;
+        }
+
         .card-header {
             display: flex;
             align-items: center;
@@ -954,6 +958,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showQRManagement()">
+                            <i class="fa-solid fa-qrcode"></i>
+                            Payment QR
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="../index.html" class="nav-link">
                             <i class="fa-solid fa-globe"></i>
                             View Website
@@ -1018,6 +1028,22 @@
                         <button class="card-action">
                             <i class="fa-solid fa-user-check"></i>
                             Manage Members
+                        </button>
+                    </div>
+
+                    <div class="dashboard-card qr" onclick="showQRManagement()">
+                        <div class="card-header">
+                            <div class="card-icon qr">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <h3 class="card-title">Payment QR</h3>
+                        </div>
+                        <p class="card-description">
+                            Upload and manage the payment QR code that appears on the membership form.
+                        </p>
+                        <button class="card-action">
+                            <i class="fa-solid fa-upload"></i>
+                            Manage QR Code
                         </button>
                     </div>
                 </div>
@@ -1352,6 +1378,65 @@
                         </button>
                     </form>
                 </div>
+            </div>
+            <!-- QR Management Section -->
+            <div id="qrManagement" class="upload-section">
+                <div class="success-message" id="qrSuccess">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>QR code updated successfully!</span>
+                </div>
+                
+                <div class="section-header">
+                    <h2 class="section-title">Payment QR Management</h2>
+                    <button class="back-btn" onclick="showDashboard()">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to Dashboard
+                    </button>
+                </div>
+
+                <div class="qr-current" id="qrCurrent" style="display: none;">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Current QR Code</h3>
+                    <div class="current-qr-display">
+                        <img id="currentQRImage" src="" alt="Current QR Code" style="max-width: 300px; border-radius: 8px; box-shadow: var(--shadow-card);">
+                        <div class="qr-info">
+                            <h4 id="currentQRTitle"></h4>
+                            <p id="currentQRDescription"></p>
+                            <small id="currentQRDate"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="upload-form" id="qrForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">QR Title *</label>
+                            <input type="text" class="form-input" name="title" placeholder="e.g., Payment QR Code" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" name="description" placeholder="e.g., Scan this QR code to make membership payment"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label">Upload QR Code Image *</label>
+                        <div class="file-upload-area" onclick="document.getElementById('qrFile').click()">
+                            <div class="file-upload-icon">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <div class="file-upload-text">Click to upload QR code image</div>
+                            <div class="file-upload-hint">JPG, PNG, GIF up to 5MB</div>
+                        </div>
+                        <input type="file" id="qrFile" class="file-input" accept="image/*" required>
+                        <div class="file-preview" id="qrPreview"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-upload"></i>
+                        Update QR Code
+                    </button>
+                </form>
             </div>
         </main>
     </div>
@@ -2206,6 +2291,106 @@ This is an automated email from JBM Admin Panel.`);
                     alert('Failed to update video.');
                 });
             });
+        });
+
+        // QR Management Functions
+        function showQRManagement() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.querySelectorAll('.upload-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('qrManagement').classList.add('active');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('.nav-link[onclick="showQRManagement()"]').classList.add('active');
+            
+            // Load current QR
+            loadCurrentQR();
+        }
+
+        function loadCurrentQR() {
+            fetch('../api/get-qr.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data) {
+                        const qrData = data.data;
+                        document.getElementById('qrCurrent').style.display = 'block';
+                        document.getElementById('currentQRImage').src = '../' + qrData.path;
+                        document.getElementById('currentQRTitle').textContent = qrData.title;
+                        document.getElementById('currentQRDescription').textContent = qrData.description;
+                        document.getElementById('currentQRDate').textContent = 'Uploaded: ' + formatDate(qrData.uploadedAt);
+                    } else {
+                        document.getElementById('qrCurrent').style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading QR:', error);
+                    document.getElementById('qrCurrent').style.display = 'none';
+                });
+        }
+
+        // Setup QR form submission
+        function setupQRFormSubmission() {
+            const form = document.getElementById('qrForm');
+            if (!form) return;
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                const submitBtn = form.querySelector('.submit-btn');
+                const originalText = submitBtn.innerHTML;
+                
+                // Disable button and show loading
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading...';
+                
+                fetch('../api/upload-qr.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show success message
+                        const successMessage = document.getElementById('qrSuccess');
+                        successMessage.classList.add('show');
+                        
+                        // Reset form
+                        form.reset();
+                        document.getElementById('qrPreview').classList.remove('show');
+                        document.getElementById('qrPreview').innerHTML = '';
+                        
+                        // Reload current QR display
+                        loadCurrentQR();
+                        
+                        // Hide success message after 5 seconds
+                        setTimeout(() => {
+                            successMessage.classList.remove('show');
+                        }, 5000);
+                    } else {
+                        throw new Error(data.error || 'Upload failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Upload error:', error);
+                    alert('Upload failed: ' + error.message);
+                })
+                .finally(() => {
+                    // Reset button
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                });
+            });
+        }
+
+        // Initialize QR management
+        document.addEventListener('DOMContentLoaded', function() {
+            setupQRFormSubmission();
+            setupFileUpload('qrFile', 'qrPreview');
         });
     </script>
 </body>
