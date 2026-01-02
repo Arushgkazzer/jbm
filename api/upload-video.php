@@ -23,16 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 try {
-    // Validate required fields
-    if (empty($_POST['title']) || empty($_POST['date']) || empty($_POST['description'])) {
-        throw new Exception('Missing required fields');
-    }
-
+    // Prepare data with default values for optional fields
     $videoData = [
         'id' => uniqid(),
-        'title' => htmlspecialchars($_POST['title']),
-        'date' => $_POST['date'],
-        'description' => htmlspecialchars($_POST['description']),
+        'title' => !empty($_POST['title']) ? htmlspecialchars($_POST['title']) : 'Untitled Video',
+        'date' => !empty($_POST['date']) ? $_POST['date'] : date('Y-m-d'),
+        'description' => !empty($_POST['description']) ? htmlspecialchars($_POST['description']) : '',
         'duration' => isset($_POST['duration']) ? htmlspecialchars($_POST['duration']) : '',
         'uploadDate' => date('Y-m-d H:i:s')
     ];

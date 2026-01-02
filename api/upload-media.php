@@ -23,12 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 try {
-    // Validate required fields
-    if (empty($_POST['title']) || empty($_POST['date']) || empty($_POST['description'])) {
-        throw new Exception('Missing required fields');
-    }
-
-    // Handle file upload
+    // Handle file upload - this is the only required field
     if (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
         throw new Exception('No file uploaded or upload error');
     }
@@ -57,12 +52,12 @@ try {
         throw new Exception('Failed to save uploaded file');
     }
 
-    // Prepare data
+    // Prepare data with default values for optional fields
     $mediaData = [
         'id' => uniqid(),
-        'title' => htmlspecialchars($_POST['title']),
-        'date' => $_POST['date'],
-        'description' => htmlspecialchars($_POST['description']),
+        'title' => !empty($_POST['title']) ? htmlspecialchars($_POST['title']) : 'Untitled',
+        'date' => !empty($_POST['date']) ? $_POST['date'] : date('Y-m-d'),
+        'description' => !empty($_POST['description']) ? htmlspecialchars($_POST['description']) : '',
         'location' => isset($_POST['location']) ? htmlspecialchars($_POST['location']) : '',
         'imageUrl' => 'uploads/media/' . $fileName,
         'fileName' => $fileName,
